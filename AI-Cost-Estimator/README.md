@@ -10,7 +10,7 @@ Download [index.html](index.html) and open it in a browser. It runs locally and 
 
 1. Enter conversations per day and days per month.
 2. Enter what happens in an average conversation. The activity map in the Copilot Studio test pane shows this for a real run.
-3. Enter the share of conversations from users with a Microsoft 365 Copilot license. Use 0 for autonomous agents.
+3. Enter the share of conversations from users with a Microsoft 365 Copilot license. Count only conversations where the agent runs under that user's identity. Use 0 for autonomous agents.
 4. Replace the prices with your contract prices.
 
 ## Method

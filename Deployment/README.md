@@ -121,7 +121,7 @@ These don't travel with the solution:
 
 ### Pipeline targets must be managed
 
-Enforcement began rolling out in October 2026. For each unmanaged pipeline target:
+Developer environments and the pipelines host don't have to be managed. All other environments used in a pipeline do. Enforcement began rolling out in October 2026. For each unmanaged pipeline target:
 
 1. The first deployment after enforcement starts a 30-day grace period.
 2. Deployments then pause until a maker or admin acknowledges a prompt, which gives one 30-day extension.
@@ -133,9 +133,11 @@ Review license coverage first, then convert targets on your own schedule.
 
 - Keep every released managed file, along with its settings file and test results.
 - Decide in advance who can call a rollback, and rehearse it once in test.
-- To go back, fix or revert in development and ship a higher version. Test this path, because importing an older version over a newer one isn't a safe assumption.
+- With pipelines, turn on **Allow redeployments of older versions** in the pipeline settings. You can then [redeploy a past version](https://learn.microsoft.com/en-us/power-platform/alm/redeploy-past-solution-versions) from the run history. While the setting is off, only a higher version can be deployed.
+  **Warning:** redeploying overwrites the newer version, removes anything added since (including new tables), and loses the data in it. This can't be undone. Back up the environment first.
+- Without pipelines, revert in development and ship a higher version.
 
-All three are recommendations.
+Pipelines store the managed and unmanaged solution for every deployment. The first two items are recommendations.
 
 ## Common failures
 

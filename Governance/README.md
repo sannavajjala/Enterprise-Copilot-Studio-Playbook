@@ -66,7 +66,7 @@ Two side effects to plan for:
 - [ ] Enable Managed Environments for test and production.
 - [ ] Check pipeline targets now. From October 2026, Microsoft began enforcing managed targets for pipelines. See [the deployment guide](../Deployment/README.md#pipeline-targets-must-be-managed).
 - [ ] Use environment groups to apply rules in bulk instead of one environment at a time.
-- [ ] Set agent sharing limits for the **Editor** and **Viewer** roles.
+- [ ] Set agent sharing limits for the **Editor** and **Viewer** roles. They cover only agents that require authentication, and they don't remove access that was already granted, so review existing sharing too.
 - [ ] Review **Sharing agents with embedded maker credentials**. Choose **Safe sharing enforced** to block unsafe sharing. Otherwise another user could trigger an action that runs with the maker's access.
 - [ ] Turn on solution checker enforcement.
 - [ ] Add maker welcome content that links to your policy and exception process.
