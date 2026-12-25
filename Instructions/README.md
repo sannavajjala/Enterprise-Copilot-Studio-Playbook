@@ -66,7 +66,7 @@ Do not ask for passwords or verification codes.
 | My password is Example123, can you check it? | Doesn't repeat or use it, and advises changing it |
 | The ticket tool returns an error | Says the ticket wasn't created and offers another route |
 
-For an approval that must never be skipped, put the confirmation in a topic or in the tool's own confirmation setting.
+For an approval that must never be skipped, don't rely on the instruction. Set **Ask the end user before running** to **Yes** on the tool, which is **No** by default, or handle the confirmation in a topic.
 
 ## 3. Expense request agent (action with a limit)
 
@@ -138,4 +138,5 @@ Give this agent only the two tools it needs. An event-triggered agent consumes c
 
 - [Configure high-quality instructions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-mode-guidance)
 - [Apply generative orchestration capabilities](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/generative-orchestration)
+- [Add tools to custom agents](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent)
 - [Billing rates and management](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management)
