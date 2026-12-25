@@ -1,0 +1,19 @@
+{
+  "EnvironmentVariables": [
+    {
+      "SchemaName": "contoso_HRSiteUrl",
+      "Value": "https://contoso.sharepoint.com/sites/hr-test"
+    },
+    {
+      "SchemaName": "contoso_SupportMailbox",
+      "Value": "it-support-test@contoso.com"
+    }
+  ],
+  "ConnectionReferences": [
+    {
+      "LogicalName": "contoso_HRSharePointRead",
+      "ConnectionId": "REPLACE-WITH-CONNECTION-ID-FROM-TARGET",
+      "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_sharepointonline"
+    }
+  ]
+}
