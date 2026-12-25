@@ -133,7 +133,8 @@ Review license coverage first, then convert targets on your own schedule.
 
 - Keep every released managed file, along with its settings file and test results.
 - Decide in advance who can call a rollback, and rehearse it once in test.
-- With pipelines, turn on the setting that allows redeployment of earlier versions. You can then [redeploy a past version](https://learn.microsoft.com/en-us/power-platform/alm/redeploy-past-solution-versions) from the run history. While the setting is off, only a higher version can be deployed.
+- With pipelines, turn on **Allow redeployments of older versions** in the pipeline settings. You can then [redeploy a past version](https://learn.microsoft.com/en-us/power-platform/alm/redeploy-past-solution-versions) from the run history. While the setting is off, only a higher version can be deployed.
+  **Warning:** redeploying overwrites the newer version, removes anything added since (including new tables), and loses the data in it. This can't be undone. Back up the environment first.
 - Without pipelines, revert in development and ship a higher version.
 
 Pipelines store the managed and unmanaged solution for every deployment. The first two items are recommendations.
