@@ -38,7 +38,13 @@ Copilot Studio changes often. Confirm limits, rates, and licensing in the linked
 
 ## Contributions
 
-Suggestions, corrections, and community contributions are welcome. Open an issue or a pull request, and link the Microsoft source for any product claim.
+Suggestions, corrections, and community contributions are welcome. Open an issue or a pull request, and link the Microsoft source for any product claim. See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+Using something from this playbook? [Tell us what worked and what didn't](https://github.com/sannavajjala/Enterprise-Copilot-Studio-Playbook/issues/new?template=used-the-playbook.yml).
+
+## How this was made
+
+The first release was drafted with AI assistance (Claude) and checked against Microsoft documentation. The instruction examples have not been run in a live environment yet. The [test log](Instructions/README.md#test-log) will show results as they are recorded.
 
 ## Author
 
