@@ -1,0 +1,30 @@
+name: Used the playbook
+description: Tell us what you used and how it went
+title: "Used: "
+body:
+  - type: markdown
+    attributes:
+      value: This issue is public. Leave out confidential details, and name your organization only if you're allowed to.
+  - type: dropdown
+    id: section
+    attributes:
+      label: What did you use?
+      multiple: true
+      options:
+        - Governance checklist
+        - Deployment guide
+        - Instruction examples
+        - AI Cost Estimator
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you do with it, and what happened?
+      description: Include anything you had to change.
+    validations:
+      required: true
+  - type: input
+    id: who
+    attributes:
+      label: Role, industry, or organization (optional)
