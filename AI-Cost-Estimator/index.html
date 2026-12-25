@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Copilot Studio cost estimator</title>
+<style>
+:root{--navy:#0b1f3a;--blue:#0f6cbd;--amber:#f2a900;--line:#d5dce6;--soft:#f3f6fa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.5 "IBM Plex Sans","Segoe UI",system-ui,sans-serif;color:var(--navy);background:#fff}
+header{background:var(--navy);color:#fff;padding:24px;border-bottom:4px solid var(--amber)}
+header>div,main{max-width:1080px;margin:auto}
+h1{margin:0;font-size:26px}header p{margin:4px 0 0}
+h2{font-size:18px;margin:0 0 8px}
+main{padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:32px}
+section+section{margin-top:24px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line)}
+.row small{display:block;color:#50617a}
+input{width:110px;flex:none;font:inherit;padding:6px 8px;text-align:right;border:1px solid #7f8da3;border-radius:4px;color:inherit;background:#fff}
+input:focus{outline:3px solid var(--amber)}
+input:invalid{border-color:#b00020;background:#fff1f2}
+.out{background:var(--soft);padding:20px;border-radius:6px;position:sticky;top:16px;align-self:start}
+.big{font-size:40px;font-weight:700;color:var(--blue);line-height:1.1}
+table{width:100%;border-collapse:collapse;margin-top:16px}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+tr.best th,tr.best td{font-weight:700}
+.note{font-size:14px;color:#50617a}#err{color:#b00020;font-weight:600}
+@media(max-width:760px){main{grid-template-columns:1fr}.out{position:static}}
+</style>
+</head>
+<body>
+<header><div><h1>Copilot Studio cost estimator</h1><p>Standard harness. Rates and list prices checked December 2026.</p></div></header>
+<main>
+<div id="form"></div>
+<div class="out" aria-live="polite">
+<h2>Monthly estimate</h2>
+<div class="big" id="credits"></div><div>Copilot Credits per month</div>
+<p id="err" role="alert"></p>
+<table><tbody id="res"></tbody></table>
+<p class="note">Bold marks the lowest list-price option. Excludes voice, tax, pre-purchase discounts, and Azure or Power Automate costs.</p>
+</div>
+</main>
+<script>
+const groups=[
+["Volume",[["conv","Conversations per day","",900],["days","Days per month","",30,31],["lic","Licensed share (%)","Users with Microsoft 365 Copilot. Use 0 for autonomous agents.",0,100]]],
+["Average conversation",[["classic","Classic answers","1 credit each",4,,1],["gen","Generative answers","2 credits each",2,,2],["act","Agent actions","5 credits each",0,,5],["graph","Tenant graph grounding","10 credits each",0,,10],["flow","Agent flow actions","13 credits per 100",0,,.13],["basic","AI tools, basic (1,000 tokens)","0.1 credit each",0,,.1],["std","AI tools, standard (1,000 tokens)","1.5 credits each",0,,1.5],["prem","Premium or reasoning (1,000 billed tokens)","10 credits each",0,,10],["page","Content processing (pages)","8 credits each",0,,8]]],
+["Prices (USD, replace with yours)",[["payg","Pay-as-you-go, per credit","",.01],["pack","Credit pack, per month","",200],["size","Credits per pack","",25000]]]];
+const el=id=>document.getElementById(id);
+el("form").innerHTML=groups.map(([t,fs])=>`<section><h2>${t}</h2>${fs.map(([id,l,h,v,max])=>`<div class="row"><label for="${id}">${l}${h?`<small>${h}</small>`:""}</label><input id="${id}" type="number" min="${id==="size"?1:0}" step="any" required value="${v}"${max?` max="${max}"`:""}></div>`).join("")}</section>`).join("");
+function estimate(v){
+  const per=groups[1][1].reduce((s,f)=>s+v[f[0]]*f[5],0);
+  // Rounding removes binary floating point noise before pack counts are taken.
+  const credits=+(per*v.conv*v.days*(1-v.lic/100)).toFixed(4);
+  const full=Math.floor(credits/v.size),rest=credits-full*v.size;
+  const packs=Math.ceil(credits/v.size);
+  const extra=rest*v.payg;
+  return{per,credits,packs,full,rest,payg:credits*v.payg,packCost:packs*v.pack,mix:full*v.pack+extra};
+}
+const n=(x,d=0)=>x.toLocaleString("en-US",{maximumFractionDigits:d});
+const usd=x=>x.toLocaleString("en-US",{style:"currency",currency:"USD"});
+function draw(){
+  const ins=[...document.querySelectorAll("input")],bad=ins.some(i=>!i.checkValidity());
+  el("err").textContent=bad?"Check the highlighted fields.":"";
+  if(bad){el("credits").textContent="-";el("res").innerHTML="";return}
+  const r=estimate(Object.fromEntries(ins.map(i=>[i.id,+i.value])));
+  el("credits").textContent=n(r.credits);
+  const opts=[["Pay-as-you-go only",r.payg],[`Packs only (${n(r.packs)})`,r.packCost]];
+  if(r.full&&r.rest)opts.push([`${n(r.full)} pack${r.full>1?"s":""} plus pay-as-you-go`,r.mix]);
+  const best=Math.min(...opts.map(o=>o[1]));
+  el("res").innerHTML=`<tr><th scope="row">Credits per conversation</th><td>${n(r.per,2)}</td></tr>`+opts.map(([l,c])=>`<tr class="${c===best?"best":""}"><th scope="row">${l}</th><td>${usd(c)}</td></tr>`).join("");
+}
+document.addEventListener("input",draw);draw();
+</script>
+</body>
+</html>
